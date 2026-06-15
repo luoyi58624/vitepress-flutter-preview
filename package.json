@@ -1,0 +1,46 @@
+{
+  "name": "vitepress-flutter-preview",
+  "version": "0.0.0",
+  "description": "Vue/VitePress bridge for embedding Flutter Web multi-view previews.",
+  "type": "module",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/index.css"
+  },
+  "style": "./dist/index.css",
+  "sideEffects": [
+    "*.css"
+  ],
+  "bin": {
+    "flutter-preview-patch": "./bin/patch-flutter-bootstrap.mjs"
+  },
+  "scripts": {
+    "build": "vite build && vue-tsc --declaration --emitDeclarationOnly --outDir dist",
+    "typecheck": "vue-tsc --noEmit",
+    "check": "npm run typecheck && npm run build",
+    "prepare": "npm run build"
+  },
+  "peerDependencies": {
+    "vue": "^3.4.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.6",
+    "typescript": "^5.9.3",
+    "vite": "^8.0.12",
+    "vue": "^3.5.34",
+    "vue-tsc": "^3.1.8"
+  }
+}
