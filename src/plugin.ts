@@ -1,6 +1,7 @@
 import type { App, Plugin } from 'vue';
 
 import FlutterExample from './FlutterExample.vue';
+import FlutterExampleWithCode from './FlutterExampleWithCode.vue';
 import {
   defaultFlutterPreviewConfig,
   flutterPreviewConfigKey,
@@ -10,6 +11,7 @@ import {
 export interface FlutterPreviewPluginOptions {
   basePath?: string;
   componentName?: string;
+  componentNameWithCode?: string;
 }
 
 export function createFlutterPreviewPlugin(
@@ -23,6 +25,10 @@ export function createFlutterPreviewPlugin(
 
       app.provide(flutterPreviewConfigKey, config);
       app.component(options.componentName ?? 'FlutterExample', FlutterExample);
+      app.component(
+        options.componentNameWithCode ?? 'FlutterExampleWithCode',
+        FlutterExampleWithCode,
+      );
     },
   };
 }

@@ -1,4 +1,5 @@
 export { default as FlutterExample } from './FlutterExample.vue';
+export { default as FlutterExampleWithCode } from './FlutterExampleWithCode.vue';
 export {
   defaultFlutterPreviewConfig,
   flutterPreviewConfigKey,
@@ -21,3 +22,10 @@ export {
   type FlutterViewApp,
   type RemoveFlutterView,
 } from './runtime';
+export {
+  FLUTTER_PREVIEW_MESSAGE_SOURCE,
+  isFlutterPreviewMessage,
+  type FlutterPreviewCodeUpdateMessage,
+  type FlutterPreviewMessage,
+  type FlutterPreviewMessageSource,
+} from './messages';
